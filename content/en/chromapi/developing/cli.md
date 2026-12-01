@@ -3,7 +3,7 @@ title: "Command line"
 description: "The chromapi command and its tools."
 summary: "The chromapi command and its tools."
 date: 2026-11-12
-lastmod: 2026-11-22
+lastmod: 2026-11-28
 draft: false
 weight: 50
 toc: true
@@ -30,7 +30,7 @@ The `python -m chromapi` command works too!
 {{< /callout >}}
 
 {{< callout context="danger" title="Warning!" icon="outline/alert-triangle" >}}
-On the real robot, the web app holds the motherboard's serial port. Before using a command that talks to the motherboard, stop it via **Settings › Power › Developer mode**. To restart it, run `sudo systemctl start chromapi@$USER`, or reboot the robot.
+On the real robot, the motherboard's serial port belongs to chromapid, the program that drives Chromapi. The commands that talk to the motherboard borrow it from chromapid by themselves, then give it back: lay Chromapi down first (web app or controller), otherwise they refuse to start.
 {{< /callout >}}
 
 Commands that talk to the motherboard (`version`, `health`, `flash`, `calibrate`) accept `--port` if it is not on the default serial port, `/dev/ttyAMA0`.
@@ -39,8 +39,8 @@ Commands that talk to the motherboard (`version`, `health`, `flash`, `calibrate`
 
 | Command | Purpose |
 | :--- | :--- |
-| `chromapi run` | Start Chromapi and its web app |
-| `chromapi sim` | Run the simulation on its own, for scripts using `backend="sim-server"` |
+| `chromapi run` | Start Chromapi's web app |
+| `chromapi sim` | Open the simulation, for your scripts (`with Chromapi() as robot:`) |
 | `chromapi version` | Show the SDK, firmware and protocol versions |
 | `chromapi health` | Check the robot's health |
 | `chromapi report` | Write a support report |
@@ -53,7 +53,7 @@ Commands that talk to the motherboard (`version`, `health`, `flash`, `calibrate`
 
 ## chromapi run
 
-Starts the robot and its [web app]({{< relref "chromapi/getting-started/web-app/" >}}). On the robot, the `chromapi@<user>` service runs `chromapi run` automatically on power-up.
+Starts the [web app]({{< relref "chromapi/getting-started/web-app/" >}}). On the robot, two services start on power-up: `chromapid@<user>`, chromapid that drives the robot, and `chromapi@<user>`, which runs `chromapi run`. The web app relays the page to chromapid; if chromapid stops, the page stays up, with the Wi-Fi, the update, the report and the power buttons.
 
 ```bash
 chromapi run          # on the robot
@@ -62,7 +62,7 @@ chromapi run --sim    # on a PC, in simulation
 
 | Option | Effect |
 | :--- | :--- |
-| `--sim` | Simulated robot in MuJoCo |
+| `--sim` | The simulation on this PC, opened if it is not yet |
 | `--port` | App port (5000 by default) |
 | `--host` | Listen address (`0.0.0.0` by default) |
 | `--no-camera` | Do not open the camera |
@@ -72,11 +72,13 @@ chromapi run --sim    # on a PC, in simulation
 
 ## chromapi sim
 
-Runs the [simulation]({{< relref "chromapi/developing/simulation/#keeping-the-simulation-open" >}}) on its own, on your computer. Your scripts connect to it with `backend="sim-server"`, and can stop and restart without closing it.
+Opens the [simulation]({{< relref "chromapi/developing/simulation/#chromapid-the-chromapi-daemon" >}}) on your computer: chromapid, driving a simulated Chromapi. Your scripts drive it with `with Chromapi() as robot:`, and can stop and restart without closing it.
 
 ```bash
 chromapi sim
 ```
+
+`chromapi sim` is short for `chromapid --sim`. On the robot, the `chromapid@<user>` service runs `chromapid`, which drives the real robot and takes commands from the robot's network too (TCP port 7447, no password): your scripts drive it from your computer.
 
 | Option | Effect |
 | :--- | :--- |
@@ -133,7 +135,7 @@ chromapi calibrate imu
 `calibrate servos` looks for the center of each joint by moving it to its mechanical end stops.
 
 {{< callout context="danger" title="Warning!" icon="outline/alert-triangle" >}}
-Before running `calibrate servos`, lift the robot and place it in a clear space: no leg must be able to touch anything.
+Before running `calibrate servos`, lay the robot on its back on a flat table, legs in the air, with some free space around it: the legs sweep wide.
 {{< /callout >}}
 
 `calibrate imu` measures the board's tilt relative to the floor to apply a correction: place the robot on a flat floor and do not touch it.

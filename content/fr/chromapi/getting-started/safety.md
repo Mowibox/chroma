@@ -29,11 +29,11 @@ Chromapi est alimenté par deux cellules 18650 lithium-ion en série (voir les [
 * **Chargez le robot sous surveillance**, par le port USB-C de la carte mère, sur une surface qui ne craint pas la chaleur. Une charge complète prend environ 3 h.
 * **Ne laissez pas le robot déchargé pendant des semaines**, il est préférable de le recharger avant de le ranger.
 
-La carte mère a été conçue pour protéger les batteries contre la décharge excessive, les surintensités et les courts-circuits. De son côté, Chromapi vous prévient de son état de batterie : il prend un air fatigué quand la batterie est faible (sous 30%) et vous alerte quand la batterie est critique (sous 10%). Lorsque la batterie est vide, Chromapi se couche puis s'éteint de lui-même.
+La carte mère a été conçue pour protéger les batteries contre la décharge excessive, les surintensités et les courts-circuits. De son côté, Chromapi vous prévient de son état de batterie : il prend un air fatigué quand la batterie est faible (sous 30 %) et vous alerte quand la batterie est critique (sous 10 %). Lorsque la batterie est vide, Chromapi se couche puis s'éteint de lui-même.
 
 | <img loading="lazy" decoding="async" src="/chroma/gifs/chromapi_tired.gif" alt="Chromapi fatigué, batterie faible" width="240" /> | <img loading="lazy" decoding="async" src="/chroma/gifs/chromapi_alert.gif" alt="Chromapi en alerte, batterie critique" width="240" /> |
 | :---: | :---: |
-| Batterie faible (< 30%) : Chromapi est fatigué | Batterie critique (< 10%) : Chromapi vous alerte |
+| Batterie faible (< 30 %) : Chromapi est fatigué | Batterie critique (< 10 %) : Chromapi vous alerte |
 
 ## Mouvements de Chromapi
 
@@ -48,9 +48,9 @@ La carte mère a été conçue pour protéger les batteries contre la décharge 
 
 ## Éteindre proprement le robot
 
-Chromapi fonctionne grâce un Raspberry Pi : un ordinateur miniature dont le stockage mémoire est possible grâce à une carte SD. Tout comme la plupart des ordinateurs, couper l'alimentation pendant qu'il fonctionne peut endommager la carte SD. Pour éteindre Chromapi de manière propre :
+Chromapi fonctionne grâce à un Raspberry Pi : un ordinateur miniature dont le stockage mémoire est possible grâce à une carte SD. Tout comme la plupart des ordinateurs, couper l'alimentation pendant qu'il fonctionne peut endommager la carte SD. Pour éteindre Chromapi de manière propre :
 
-1. Éteignez-le depuis l'[application web]({{< relref "chromapi/getting-started/web-app/" >}}) (via **Settings › Power › Power off**), ou en maintenant le bouton "START" de la manette pendant 3 secondes. Le robot se couche avant de s'éteindre.
+1. Éteignez-le depuis l'[application web]({{< relref "chromapi/getting-started/web-app/" >}}) (bouton d'alimentation, puis **"Power off"**), ou en maintenant le bouton "START" de la manette pendant 3 secondes. Le robot se couche avant de s'éteindre.
 2. Basculez l'interrupteur d'alimentation situé au dos du robot.
 
 {{< callout context="danger" title="Attention" icon="outline/alert-square-rounded" >}}

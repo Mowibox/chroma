@@ -49,7 +49,7 @@ The motherboard was designed to protect the batteries against over-discharge, ov
 
 Chromapi runs on a Raspberry Pi: a tiny computer whose storage is an SD card. As with most computers, cutting the power while it is running can damage the SD card. To turn Chromapi off properly:
 
-1. Turn it off from the [web app]({{< relref "chromapi/getting-started/web-app/" >}}) (via **Settings › Power › Power off**), or by holding the controller's "START" button for 3 seconds. The robot lies down before turning off.
+1. Turn it off from the [web app]({{< relref "chromapi/getting-started/web-app/" >}}) (power button, then **"Power off"**), or by holding the controller's "START" button for 3 seconds. The robot lies down before turning off.
 2. Flip the power switch on the back of the robot.
 
 {{< callout context="danger" title="Warning" icon="outline/alert-square-rounded" >}}

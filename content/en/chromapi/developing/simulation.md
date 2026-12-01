@@ -3,7 +3,7 @@ title: "Simulation"
 description: "Run Chromapi in MuJoCo, without the robot."
 summary: "Run Chromapi in MuJoCo, without the robot."
 date: 2026-11-12
-lastmod: 2026-11-22
+lastmod: 2026-11-28
 draft: false
 weight: 20
 toc: true
@@ -30,16 +30,21 @@ Don't have the robot yet, or want to experiment with movements on Chromapi witho
 
 ## Running the examples
 
-The [`examples/`](https://github.com/Mowibox/chromapi/tree/main/examples) folder contains a few programs to try Chromapi out. They are not included in the pip package: download them from the repository, or install the SDK [from source]({{< relref "chromapi/developing/sdk-installation/#installing-the-sdk" >}}). Each one runs in MuJoCo with the `--sim` flag:
+The [`examples/`](https://github.com/Mowibox/chromapi/tree/main/examples) folder contains a few programs to try Chromapi out. They are not included in the pip package: download them from the repository, or install the SDK [from source]({{< relref "chromapi/developing/sdk-installation/#installing-the-sdk" >}}). Open the simulation first, in a terminal:
 
 ```bash
-python examples/walk.py --sim              # a round trip: forward, sideways, quarter turn
-python examples/walk.py --sim --follow     # the camera follows the robot
-python examples/dance.py --sim             # dance in place
-python examples/gamepad.py --sim           # drive with a controller paired to the PC
+chromapi sim
 ```
 
-Without `--sim`, these programs also run on the real robot.
+Then run the examples in a second terminal:
+
+```bash
+python examples/walk.py              # a round trip: forward, sideways, quarter turn
+python examples/dance.py             # dance in place
+python examples/gamepad.py           # drive with a controller paired to the PC
+```
+
+With the simulation closed, the same programs drive the real robot: run on it, or from your computer on its network.
 
 ## Web app in simulation
 
@@ -49,60 +54,50 @@ The [web app]({{< relref "chromapi/getting-started/web-app/" >}}) also works wit
 chromapi run --sim
 ```
 
-The web app is then available at [`https://localhost:5000`](https://localhost:5000). Its certificate is self-signed: on the first visit, the browser shows a security warning that you must accept to continue.
+It opens the simulation if it is not open yet. The web app is then available at [`https://localhost:5000`](https://localhost:5000). Its certificate is self-signed: on the first visit, the browser shows a security warning that you must accept to continue.
 
 ## In your code
-
-When you write a program for Chromapi, you choose between simulation and the real robot with the `backend` parameter:
 
 ```python
 from chromapi.chromapi import Chromapi
 
-with Chromapi(backend="mujoco", launch_viewer=True) as robot:
+with Chromapi(sim=True) as robot:
     robot.wake_up(wait=True)
     robot.walk_distance(0.3)  # [m]
     robot.rest()
 ```
 
-With this code, a MuJoCo window opens, the robot stands up, walks forward 30 cm then lies down. Replace `"mujoco"` with `"hardware"` to run exactly the same code on the real robot.
+With this code, the MuJoCo window opens (if it is not open yet), the robot stands up, walks forward 30 cm then lies down.
 
-Here are the main parameters of a Chromapi instance:
+Without `sim=True`, `Chromapi()` drives the Chromapi of your computer if one runs (on the robot, the robot itself; on your computer, the simulation opened beforehand with `chromapi sim`), else the real robot.
 
-| Parameter | Effect |
+| Code | Drives |
 | :--- | :--- |
-| `backend="mujoco"` | Drive the robot in simulation |
-| `backend="hardware"` | Drive the real robot. This is the default value |
-| `backend="sim-server"` | Connect to a simulation running separately with `chromapi sim` (see the [section below](#keeping-the-simulation-open)) |
-| `launch_viewer=True` | Open a MuJoCo window. Without it, the simulation runs with no display |
-| `follow_robot=True` | With `launch_viewer=True`, the camera follows the robot ("Esc" releases it) |
-| `mjcf_path=...` | With `backend="mujoco"`, load a scene other than the default one |
+| `Chromapi()` | The Chromapi of this computer (the robot, or the simulation opened with `chromapi sim`), else the robot on the network |
+| `Chromapi(sim=True)` | The simulation on this computer, opened if it is not yet |
+| `Chromapi(host="chromapi-xxxx.local")` | The robot named `chromapi-xxxx`, from any computer on its network |
+| `Chromapi(backend="mujoco", launch_viewer=True)` | *Advanced:* a simulation inside your program only, closed with it |
+| `Chromapi(backend="hardware")` | *Advanced:* run on the robot, the motherboard directly in your program |
 
-## Keeping the simulation open
+{{< callout context="caution" title="Simulation or robot?" icon="outline/alert-triangle" >}}
+On your computer, with no simulation open, `Chromapi()` drives the real robot if it is on your network: it says so (`driving chromapi-xxxx, the robot on the network`). To be sure to stay in simulation, write `Chromapi(sim=True)`.
+{{< /callout >}}
 
-With `backend="mujoco"`, the simulation lives inside your program: every run reopens the window and makes the robot stand up again. When you are tuning a script and rerunning it often, run the simulation separately instead, in a first terminal:
+## chromapid, the Chromapi daemon
+
+On the robot as on your computer, one program owns Chromapi: **chromapid** (the *d* stands for *daemon*, a program running in the background). It runs the control loop, the walk and the moves, and keeps the robot safe. Your script, the web app and the controller send it commands: none of them drives the servos directly.
+
+On your computer, open the simulation with:
 
 ```bash
 chromapi sim              # the MuJoCo window, robot lying down
-chromapi sim --follow     # the camera follows the robot
+chromapi sim --follow     # the camera follows the robot ("Esc" releases it)
 chromapi sim --headless   # no window (Ctrl+C to stop it)
 ```
 
-In a second terminal, your script connects to it with `backend="sim-server"`:
-
-```python
-from chromapi.chromapi import Chromapi
-
-with Chromapi(backend="sim-server") as robot:
-    robot.wake_up(wait=True)
-    robot.walk_distance(0.3)  # [m]
-    robot.rest(wait=True)
-```
-
-* Your script keeps the whole SDK. The simulation only handles physics and display, like the motherboard on the real robot.
-* When the script stops, the simulation keeps running and the robot stays where it is: the next run starts from there. To start from scratch, restart `chromapi sim`.
-* Only one script drives the simulation at a time, as on the robot. A second one stops automatically (`A script is already driving the simulation`).
-* If `chromapi sim` is not running, the script does not start (`No simulation on localhost:7447`).
-* Closing the window, or stopping `chromapi sim`, also stops the running script.
+* **The simulation stays open between runs** of your script, and the robot stays where it is: the next run starts from there. To start from scratch, close the window and open it again.
+* **One script drives Chromapi at a time.** A second one can read Chromapi's state, but its commands are refused (`Another script is driving Chromapi`). On the robot, the web app waits while your script drives, and the controller is your script's.
+* **When your script ends, Chromapi stops where it stands**: a standing robot stays standing, it never collapses. On Ctrl+C or an error, it lies down first.
 
 The simulation only accepts programs from your own computer.
 

@@ -4,7 +4,7 @@ slug: "installation-du-sdk"
 description: "Installer le SDK Python de Chromapi sur son ordinateur."
 summary: "Installer le SDK Python de Chromapi sur son ordinateur."
 date: 2026-11-12
-lastmod: 2026-11-22
+lastmod: 2026-11-28
 draft: false
 weight: 10
 toc: true
@@ -19,7 +19,7 @@ seo:
    robots: "index, follow"
 ---
 
-Si vous êtes un développeur, chercheur, qui cherche à créer des interactions ou expérimenter de nouveaux mouvements avec Chromapi, alors vous êtes au bon endroit ! Le SDK de Chromapi permet de programmer toutes sortes de comportements sur le robot en Python.
+Si vous êtes développeur ou chercheur et que vous cherchez à créer des interactions ou expérimenter de nouveaux mouvements avec Chromapi, alors vous êtes au bon endroit ! Le SDK de Chromapi permet de programmer toutes sortes de comportements sur le robot en Python.
 
 Par défaut, sur le robot, le SDK est déjà installé dans [Chromapi OS]({{< relref "chromapi/getting-started/installation/" >}}). Cette page vous donne les étapes pour pouvoir également l'installer sur votre ordinateur, pour travailler en [simulation]({{< relref "chromapi/developing/simulation/" >}}) ou explorer le code.
 
@@ -68,7 +68,7 @@ uv add "chromapi[all]"
 
 {{< /tab >}}
 {{< tab "Depuis les sources" >}}
-Il vous faut en plus [Git](https://git-scm.com/). Si cet outil est nouveau pour vous, la [partie 1 du tutoriel sur Git et GitHub]({{< relref "tutorials/computer-science/introduction-to-github-part1" >}}) vous l'explique le concept dans les grandes lignes.
+Il vous faut en plus [Git](https://git-scm.com/). Si cet outil est nouveau pour vous, la [partie 1 du tutoriel sur Git et GitHub]({{< relref "tutorials/computer-science/introduction-to-github-part1" >}}) vous en explique le concept dans les grandes lignes.
 
 Clonez le dépôt :
 
@@ -79,7 +79,7 @@ cd chromapi
 
 **Avec pip**
 
-Créez et activez un environnement virtuel, puis installez le SDK en mode édition (avec `-e` : vos modifications du code sont prises en compte sans avoir à réinstaller à chaque fois), Au sein du dossier `chromapi` :
+Créez et activez un environnement virtuel, puis installez le SDK en mode édition (avec `-e` : vos modifications du code sont prises en compte sans avoir à réinstaller à chaque fois), au sein du dossier `chromapi` :
 
 ```bash
 python3 -m venv .venv
@@ -119,7 +119,7 @@ Enregistrez ce programme dans un fichier `mon_script.py`. Il fait se lever puis 
 ```python
 from chromapi.chromapi import Chromapi
 
-with Chromapi(backend="mujoco", launch_viewer=True) as robot:
+with Chromapi(sim=True) as robot:
     robot.wake_up(wait=True)
     robot.rest(wait=True)
 ```
@@ -144,7 +144,7 @@ uv run python mon_script.py
 {{< /tab >}}
 {{< /tabs >}}
 
-Si tout s'est bien passé, une fenêtre MuJoCo s'ouvre et Chromapi se lève.
+Si tout s'est bien passé, une fenêtre MuJoCo s'ouvre et Chromapi se lève. La fenêtre reste ouverte après le script : relancez-le, il repart de là (voir la [simulation]({{< relref "chromapi/developing/simulation/" >}})).
 
 <p align="center">
     <img src="/chroma/gifs/chromapi_sdk_wake_up.gif" alt="Chromapi se lève puis se recouche dans MuJoCo" />
@@ -154,12 +154,16 @@ Félicitations ! Vous êtes fin prêt à développer sur Chromapi ! Vous pouvez 
 
 ## Sur le robot
 
-Si vous voulez tester des mouvements sur un robot réel, connectez-vous en SSH avec le compte `chromapi` et le mot de passe choisi à l'[installation]({{< relref "chromapi/getting-started/installation/" >}}).
+Pour tester vos mouvements sur le vrai robot, remplacez `Chromapi(sim=True)` par `Chromapi()`, fermez la simulation, puis lancez votre script **depuis votre ordinateur**, sur le même réseau que le robot :
+
+```bash
+python mon_script.py
+```
+
+`Chromapi()` trouve le robot sur le réseau (`chromapi.local`) et le signale (`driving chromapi-xxxx, the robot on the network`). Avec plusieurs robots sur le réseau, nommez le vôtre : `Chromapi(host="chromapi-xxxx.local")`.
+
+Vous pouvez aussi lancer votre script sur le robot lui-même : connectez-vous en SSH avec le compte `chromapi` et le mot de passe choisi à l'[installation]({{< relref "chromapi/getting-started/installation/" >}}), copiez-y votre script, puis lancez-le de la même façon.
 
 ```bash
 ssh chromapi@chromapi.local
 ```
-
-{{< callout context="danger" title="Attention !" icon="outline/alert-triangle" >}}
-L'application web occupe le port série de la carte mère. Avant de lancer vos propres programmes sur le robot, arrêtez-la avec **Settings › Power › Developer mode**. Vous pourrez la relancer avec la commande `sudo systemctl start chromapi@$USER` ou au prochain allumage.
-{{< /callout >}}

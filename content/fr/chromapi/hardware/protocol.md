@@ -68,7 +68,7 @@ Une trame fait donc `N + 6` octets. Le firmware refuse les trames entrantes de p
 
 ### CRC
 
-Le Contrôle de Redondance Cyclique (CRC) est une valeur calculée à partir des octets de la trame. L'émetteur l'ajoute en fin de trame, et le récepteur refait le calcul : si les deux valeurs diffèrent, c'est que la trame a été altérée pendant le transfert, et elle est donc ignorée.
+Le contrôle de redondance cyclique (CRC) est une valeur calculée à partir des octets de la trame. L'émetteur l'ajoute en fin de trame, et le récepteur refait le calcul : si les deux valeurs diffèrent, c'est que la trame a été altérée pendant le transfert, et elle est donc ignorée.
 
 Le calcul revient à diviser les octets de la trame par un nombre fixe, le polynôme : le CRC est le reste de cette division. Ce protocole utilise la variante [CRC-16/CCITT-FALSE](https://reveng.sourceforge.io/crc-catalogue/16.htm) :
 

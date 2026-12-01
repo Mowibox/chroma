@@ -3,7 +3,7 @@ title: "Software installation"
 description: "Flash the Chromapi OS image on the SD card with Raspberry Pi Imager."
 summary: "Flash the Chromapi OS image on the SD card with Raspberry Pi Imager."
 date: 2026-11-12
-lastmod: 2026-11-13
+lastmod: 2026-11-29
 draft: false
 weight: 20
 toc: true
@@ -143,6 +143,24 @@ The next steps are described on the [First start]({{< relref "chromapi/getting-s
 * **If there are two or more robots on the network**: each robot answers to its own name, `chromapi-xxxx.local`, where `xxxx` are the last four characters of its Raspberry Pi's serial number. As mentioned above, it can also be set by the user.
 * **To find its name**: if you cannot find your Chromapi's name, turn off the robot, insert its SD card into a computer and open the `chromapi-name.txt` file on the `system-boot` partition. The name is written there after the first boot.
 
+## Chromapi's own Wi-Fi
+
+When Chromapi finds none of its known networks for 45 seconds (at boot, or later if the network is forgotten or out of range), it makes its own Wi-Fi, named like the robot (`chromapi-xxxx`):
+
+{{< steps >}}
+{{< step >}}
+Join this Wi-Fi with your phone or computer. The password is in the `chromapi-hotspot.txt` file of the card's `system-boot` partition. It is also shown in the web app, in the **"Settings › Network"** section.
+{{< /step >}}
+{{< step >}}
+Open `https://chromapi.local:5000` (or `https://10.42.0.1:5000`).
+{{< /step >}}
+{{< step >}}
+To connect Chromapi to another network, use **"Settings › Network › Join a Wi-Fi network"**: choose your network and enter its password. Once filled in, Chromapi leaves its own Wi-Fi and joins it. Don't forget to join the same network with your device!
+{{< /step >}}
+{{< /steps >}}
+
+The **"Settings › Network › Chromapi's own Wi-Fi"** option also lets you join or leave Chromapi's Wi-Fi.
+
 ## Adding Wi-Fi networks manually
 
 You can configure several Wi-Fi networks for the robot to connect to. To do so:
@@ -152,7 +170,7 @@ You can configure several Wi-Fi networks for the robot to connect to. To do so:
 Turn off Chromapi and insert its card into a computer.
 {{< /step >}}
 {{< step >}}
-On the `system-boot` partition, open the `network-config.yaml` file with a text editor.
+On the `system-boot` partition, open the `network-config` file with a text editor.
 {{< /step >}}
 {{< step >}}
 Add or replace your network by editing the `access-points` section:
@@ -178,7 +196,7 @@ Put the card back into the robot. The changes are applied on boot.
 {{< /steps >}}
 
 {{< callout context="note" title="Note" icon="outline/info-circle" >}}
-You can also edit this file while the robot is on by connecting to it over SSH (Developer mode).
+You can also edit this file while the robot is on by connecting to it over SSH.
 {{< /callout >}}
 
 ## Manual installation

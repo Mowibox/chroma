@@ -28,8 +28,8 @@ Chromapi est alimenté avec deux cellules Li-ion 18650, logées dans un support 
 | :--- | :--- |
 | Cellules | 2 Molicel INR18650-P28A |
 | Configuration | 2S (série) |
-| Tension nominale | 7,2V |
-| Plage de tension | 6,0V - 8,4V |
+| Tension nominale | 7,2 V |
+| Plage de tension | 6,0 V - 8,4 V |
 | Capacité | 2800 mAh |
 | Énergie | ≈ 20 Wh |
 | Courant de décharge max. (par cellule) | 35 A |
@@ -40,7 +40,7 @@ Les cellules Li-ion peuvent être dangereuses en cas de court-circuit, de choc o
 
 ## Charge et protection
 
-Chromapi possède un port de charge USB-C, directement sur la carte mère. Cette dernière contient également un circuit de protection contre la décharge excessive, les surintensités et les courts-circuits (BMS), afin de préserver les batteries et limiter les risques. 
+Chromapi possède un port de charge USB-C, directement sur la carte mère. Cette dernière contient également un circuit de protection contre la décharge excessive, les surintensités et les courts-circuits (BMS), afin de préserver les batteries et limiter les risques.
 
 | Propriété | Valeur |
 | :--- | :--- |
@@ -66,9 +66,9 @@ Une LED de statut sur la carte mère affiche en permanence le niveau de charge e
 
 | Rail | Régulateur | Type | Consommateurs |
 | :--- | :--- | :--- | :--- |
-| V_SYS (6,0 - 8,4V) | — | Tension batterie, après protection et mesure | Servomoteurs |
-| +5V | TPS51388 | Régulateur à découpage (Buck), 600 kHz | Raspberry Pi, ventilateur, anneau de LEDs RGB, amplificateur audio |
-| +3,3V | LD39050 | Régulateur linéaire (LDO), alimenté par le +5V | MCU STM32, IMU, capteur de puissance et microphone |
+| V_SYS (6,0 - 8,4 V) | — | Tension batterie, après protection et mesure | Servomoteurs |
+| +5 V | TPS51388 | Régulateur à découpage (Buck), 600 kHz | Raspberry Pi, ventilateur, anneau de LEDs RGB, amplificateur audio |
+| +3,3 V | LD39050 | Régulateur linéaire (LDO), alimenté par le +5 V | MCU STM32, IMU, capteur de puissance et microphone |
 
 ## Architecture d'alimentation
 

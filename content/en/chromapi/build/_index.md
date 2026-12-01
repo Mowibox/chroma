@@ -23,5 +23,4 @@ seo:
    robots: "index, follow"
 ---
 
-Two bills of materials: the PCB one (interactive, generated from the KiCad design) and the
-general robot parts list.
+The bills of materials for the robot and its PCB, printing the parts, then assembly and wiring.

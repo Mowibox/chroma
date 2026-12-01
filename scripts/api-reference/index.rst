@@ -1,7 +1,9 @@
 Robot
 =====
 
-.. autoclass:: chromapi.chromapi.Chromapi
+.. The constructor's arguments as written in the source (its __new__ would show *args, **kwargs)
+.. autoclass:: chromapi.chromapi.Chromapi(backend=None, config_path=DEFAULT_CONFIG_PATH, mjcf_path=DEFAULT_MJCF_PATH, port='/dev/ttyAMA0', baudrate=DEFAULT_BAUDRATE, launch_viewer=False, key_callback=None, follow_robot=False, sim=False)
+.. autoclass:: chromapi.chromapid.ControlLost
 
 Walking
 =======

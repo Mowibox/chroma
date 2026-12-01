@@ -4,7 +4,7 @@ slug: "installation"
 description: "Flasher l'image Chromapi OS sur la carte SD avec Raspberry Pi Imager."
 summary: "Flasher l'image Chromapi OS sur la carte SD avec Raspberry Pi Imager."
 date: 2026-11-12
-lastmod: 2026-11-13
+lastmod: 2026-11-29
 draft: false
 weight: 20
 toc: true
@@ -19,12 +19,12 @@ seo:
    robots: "index, follow"
 ---
 
-Le logiciel de Chromapi, "**Chromapi OS**" est distribué sous forme d'image. L'image est basée sur Ubuntu Server 24.04 (LTS) avec le SDK de Chromapi, l'application web et la configuration du Raspberry Pi déjà préparée.
+Le logiciel de Chromapi, "**Chromapi OS**", est distribué sous forme d'image. L'image est basée sur Ubuntu Server 24.04 (LTS) avec le SDK de Chromapi, l'application web et la configuration du Raspberry Pi déjà préparée.
 
 ## Prérequis
 
 * La carte SD du robot (16 Go minimum recommandés).
-* Un lecteur de cartes SD, ce dernier peut-être [externe](/chroma/images/_sdcardreader.jpg), mais certains ordinateurs disposent d'un tel port.
+* Un lecteur de cartes SD, ce dernier peut être [externe](/chroma/images/_sdcardreader.jpg), mais certains ordinateurs disposent d'un tel port.
 * [Raspberry Pi Imager](https://www.raspberrypi.com/software/) en version 2.0.
 * Le nom et le mot de passe de votre réseau Wi-Fi.
 
@@ -93,7 +93,7 @@ Afin de personnaliser votre OS, complétez les différents champs indiqués comm
 | Réglage | Quoi mettre |
 | :--- | :--- |
 | Nom d'hôte (hostname) | Le nom de votre robot sur le réseau, par exemple `chromapi-salon`. Laissez `chromapi` pour qu'il se renomme automatiquement (au format `chromapi-xxxx`). |
-| Localisation | Choissisez votre ville/pays, votre fuseau horaire ainsi que la disposition de votre clavier. |
+| Localisation | Choisissez votre ville/pays, votre fuseau horaire ainsi que la disposition de votre clavier. |
 | Utilisateur (User) | Gardez le nom `chromapi` et choisissez un mot de passe si vous comptez programmer avec le robot (utilisé pour la connexion SSH). |
 | Wi-Fi | Le nom et le mot de passe de votre réseau. Il est conseillé dans un premier temps de le connecter à son partage de connexion mobile (en 2,4 GHz) pour que l'utilisation de Chromapi ne soit pas limitée à un seul endroit. |
 | SSH (Remote Access) | Activez l'authentification par mot de passe si vous comptez programmer le robot. Si vous possédez une clé SSH publique, vous pouvez également la spécifier avec l'option "use public key authentication". |
@@ -110,7 +110,7 @@ Une fois vos paramètres configurés, vérifiez une dernière fois la configurat
 
 ## Premier démarrage
 
-Le robot n'a pas besoin d'être entièrment monté pour cette partie : le Raspberry Pi branché sur la carte mère et les batteries suffisent.
+Le robot n'a pas besoin d'être entièrement monté pour cette partie : le Raspberry Pi branché sur la carte mère et les batteries suffisent.
 
 {{< steps >}}
 {{< step >}}
@@ -124,7 +124,7 @@ Patientez quelques minutes : au premier démarrage, le système se configure (r�
 {{< /step >}}
 {{< /steps >}}
 
-Le Raspberry Pi est prêt lorsque son application web répond. Depuis un téléphone ou un ordinateur **sur le même réseau Wi-Fi que configuré dans Raspberry Pi Imager**, vous pourrez accéder à l'applicaiton web via l'adresse suivante :
+Le Raspberry Pi est prêt lorsque son application web répond. Depuis un téléphone ou un ordinateur **sur le même réseau Wi-Fi que configuré dans Raspberry Pi Imager**, vous pourrez accéder à l'application web via l'adresse suivante :
 
 ```text
 https://chromapi.local:5000
@@ -144,16 +144,34 @@ Les prochaines étapes sont spécifiées dans la page [Premier démarrage]({{< r
 * **S'il y a deux ou plusieurs robots sur le réseau** : Chaque robot répond à son propre nom, `chromapi-xxxx.local`, où `xxxx` sont les quatre derniers caractères du numéro de série de son Raspberry Pi. Comme indiqué précédemment, il peut également être défini par l'utilisateur.
 * **Pour retrouver son nom** : Si vous ne retrouvez pas le nom associé à votre Chromapi, éteignez le robot, insérez sa carte SD dans un ordinateur et ouvrez le fichier `chromapi-name.txt` de la partition `system-boot`. Le nom y est écrit après le premier démarrage.
 
-## Ajouter manuellemnt des réseaux Wi-Fi
+## Le Wi-Fi de Chromapi
+
+Si Chromapi ne trouve aucun de ses réseaux connus pendant 45 secondes (au démarrage, ou plus tard si le réseau est oublié ou hors de portée), alors il crée son propre Wi-Fi, au nom du robot (`chromapi-xxxx`) :
+
+{{< steps >}}
+{{< step >}}
+Rejoignez ce Wi-Fi avec votre téléphone ou votre ordinateur. Le mot de passe est dans le fichier `chromapi-hotspot.txt` de la partition `system-boot` de la carte. Il est également affiché dans l'application web, dans la section **"Settings › Network"**.
+{{< /step >}}
+{{< step >}}
+Ouvrez `https://chromapi.local:5000` (ou `https://10.42.0.1:5000`).
+{{< /step >}}
+{{< step >}}
+Pour connecter Chromapi à un autre réseau, utilisez **"Settings › Network › Join a Wi-Fi network"** : choisissez votre réseau et saisissez son mot de passe. Une fois renseignés, Chromapi quitte son propre Wi-Fi et le rejoint. N'oubliez pas de rejoindre ce même réseau avec votre appareil !
+{{< /step >}}
+{{< /steps >}}
+
+L'option **"Settings › Network › Chromapi's own Wi-Fi"** permet également de rejoindre ou quitter le Wi-Fi de Chromapi.
+
+## Ajouter manuellement des réseaux Wi-Fi
 
 Il est possible de configurer plusieurs réseaux Wi-Fi afin que le robot puisse s'y connecter. Pour ce faire :
 
 {{< steps >}}
 {{< step >}}
-Éteignez le Chromapi et insérez sa carte dans un ordinateur.
+Éteignez Chromapi et insérez sa carte dans un ordinateur.
 {{< /step >}}
 {{< step >}}
-Sur la partition `system-boot`, ouvrez le fichier `network-config.yaml` avec un éditeur de texte.
+Sur la partition `system-boot`, ouvrez le fichier `network-config` avec un éditeur de texte.
 {{< /step >}}
 {{< step >}}
 Ajoutez ou remplacez votre réseau, en modifiant la section `access-points` :
@@ -179,7 +197,7 @@ Remettez la carte dans le robot. Les modifications seront appliquées au démarr
 {{< /steps >}}
 
 {{< callout context="note" title="Note" icon="outline/info-circle" >}}
-Il est également possible de modifier ce fichier avec le robot allumé en se connectant dessus via SSH (Mode développeur).
+Il est également possible de modifier ce fichier avec le robot allumé en se connectant dessus via SSH.
 {{< /callout >}}
 
 ## Installation manuelle
@@ -190,4 +208,4 @@ Si vous préférez partir d'un Ubuntu Server 24.04 que vous avez installé vous-
 git clone https://github.com/Mowibox/chromapi.git && ./chromapi/deploy/setup_rpi.sh && sudo reboot
 ```
 
-Cette dernière vous permettra de cloner le dossier contenant le code de Chromapi et de lancer le script d'exécution. Le script `setup_rpi.sh` installe les paquets, configure les périphériques du Raspberry Pi (port série, caméra, son, ventilateur), crée l'environnement Python et active les services nécessaires. Il peut être relancé plusieurs fois sans risque. Contrairement à l'installation sur ordinateur (`pip install chromapi`), le robot a besoin du dépôt complet : le dossier `deploy/` contient les services et la configuration système, qui ne font pas partie du paquet pip.
+Cette dernière vous permettra de cloner le dossier contenant le code de Chromapi et de lancer le script d'installation. Le script `setup_rpi.sh` installe les paquets, configure les périphériques du Raspberry Pi (port série, caméra, son, ventilateur), crée l'environnement Python et active les services nécessaires. Il peut être relancé plusieurs fois sans risque. Contrairement à l'installation sur ordinateur (`pip install chromapi`), le robot a besoin du dépôt complet : le dossier `deploy/` contient les services et la configuration système, qui ne font pas partie du paquet pip.

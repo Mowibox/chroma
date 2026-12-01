@@ -22,4 +22,4 @@ seo:
    robots: "index, follow"
 ---
 
-Coming soon!
+From a blank SD card to a walking robot: read the safety instructions, install the software, prepare the robot, then drive it from your phone.

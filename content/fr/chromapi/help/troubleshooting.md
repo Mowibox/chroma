@@ -4,7 +4,7 @@ slug: "depannage"
 description: "À chaque problème sa solution."
 summary: "À chaque problème sa solution."
 date: 2026-11-12
-lastmod: 2026-11-15
+lastmod: 2026-11-29
 draft: false
 weight: 10
 toc: true
@@ -19,9 +19,9 @@ seo:
    robots: "index, follow"
 ---
 
-Avant tout, demandez au robot ce qui ne va pas : **Settings › Diagnostics** dans l'application web, ou `chromapi health` en SSH. Chaque problème y est nommé, avec ce qu'il faut faire.
+Avant tout, demandez au robot ce qui ne va pas : **"Settings › Diagnostics"** dans l'application web, ou `chromapi health` en SSH. Chaque problème y est nommé, avec ce qu'il faut faire.
 
-Si cela ne suffit pas, **Settings › Maintenance › Support report** (ou `chromapi report`) écrit un rapport à joindre à votre message sur [Discord](https://discord.gg/SUQTs6QV3M). Il ne contient ni mot de passe ni configuration réseau.
+Si cela ne suffit pas, **"Settings › Help › Support report"** (ou `chromapi report`) écrit un rapport à joindre à votre message sur [Discord](https://discord.gg/SUQTs6QV3M). Il ne contient ni mot de passe ni configuration réseau.
 
 ## Connexion
 
@@ -30,14 +30,24 @@ Si cela ne suffit pas, **Settings › Maintenance › Support report** (ou `chro
 * Au premier démarrage, le système met quelques minutes à se configurer. Patientez.
 * Votre appareil doit être **sur le même réseau Wi-Fi** que le robot.
 * L'adresse commence par `https://` et se termine par `:5000`.
-* S'il y a plusieurs robots sur le réseau, utilisez le nom propre au vôtre : voir [Retrouver le robot sur le réseau]({{< relref "chromapi/getting-started/installation/#retrouver-le-robot-sur-le-réseau" >}}).
-* L'application est peut-être en mode développeur : éteignez et rallumez le robot, ou lancez `sudo systemctl start chromapi@$USER` en SSH.
+* S'il y a plusieurs robots sur le réseau, utilisez le nom propre au vôtre : voir [Retrouver le robot sur le réseau]({{< relref "chromapi/getting-started/installation/#retrouver-chromapi-sur-le-réseau" >}}).
+* Si elle s'est arrêtée sur une erreur : éteignez et rallumez le robot, ou lancez `sudo systemctl restart chromapi@$USER` en SSH.
+
+### La page affiche « Not ready »
+
+chromapid, le programme qui pilote Chromapi, démarre (une dizaine de secondes) ou s'est arrêté sur une erreur (l'anneau devient rouge, il redémarre seul). Le Wi-Fi, la mise à jour, le rapport et les boutons d'alimentation restent accessibles. Si cela dure, redémarrez le robot (**"Power › Restart"**) et joignez un rapport (**"Settings › Help › Support report"**) à votre message sur Discord.
+
+Pour un programme qui ouvre le port série sans le SDK (pyserial seul, un autre langage), arrêtez chromapid en SSH : `sudo systemctl stop chromapid@$USER` ; il revient avec `sudo systemctl start chromapid@$USER` ou au prochain allumage.
+
+### La page affiche « A script is driving Chromapi »
+
+Un script pilote Chromapi (voir l'[installation du SDK]({{< relref "chromapi/developing/sdk-installation/#sur-le-robot" >}})) : la page attend, et la manette est au script. Le bouton **Rest** de la page reprend la main et couche Chromapi.
 
 ### Le robot ne rejoint pas le Wi-Fi
 
-Vérifiez le nom et le mot de passe du réseau dans le fichier `network-config.yaml` de la carte SD : voir [Ajouter des réseaux Wi-Fi]({{< relref "chromapi/getting-started/installation/" >}}).
+Sans réseau connu pendant 45 secondes, Chromapi crée son propre Wi-Fi, au nom du robot : rejoignez-le, puis choisissez votre réseau dans **"Settings › Network"** (voir [Le Wi-Fi de Chromapi]({{< relref "chromapi/getting-started/installation/#le-wi-fi-de-chromapi" >}})).
 
-<!-- TODO : préciser les contraintes Wi-Fi connues (2,4 GHz / 5 GHz, réseaux d'entreprise) -->
+Sinon, vérifiez le nom et le mot de passe du réseau dans le fichier `network-config` de la carte SD : voir [Ajouter manuellement des réseaux Wi-Fi]({{< relref "chromapi/getting-started/installation/#ajouter-manuellement-des-réseaux-wi-fi" >}}). Le Raspberry Pi 4 rejoint le 2,4 GHz comme le 5 GHz. L'application rejoint les réseaux à mot de passe seul : un réseau d'entreprise, qui demande aussi un identifiant (WPA2-Enterprise), se configure en SSH avec `nmcli`.
 
 ### Le navigateur affiche un avertissement de sécurité
 
@@ -74,16 +84,16 @@ Sous 10 % de batterie, Chromapi ne démarre plus de marche. Rechargez-le.
 `chromapi health` nomme l'articulation et son identifiant.
 
 * Vérifiez le câble du servomoteur et celui du servomoteur précédent dans la patte.
-* Si la vérification signale un servomoteur sur un identifiant inattendu, il n'a pas reçu le sien : refaites **Set up new servos** pour ce servomoteur.
+* Si la vérification signale un servomoteur sur un identifiant inattendu, il n'a pas reçu le sien : refaites **"Set up new servos"** pour ce servomoteur.
 * Deux servomoteurs avec le même identifiant ne répondent ni l'un ni l'autre correctement : débranchez-en un et reconfigurez l'autre.
 
 ### Le robot est de travers ou une patte est décalée
 
-Les servomoteurs ne sont pas calibrés, ou une patte a été démontée depuis. Relancez **Calibrate the servos**, robot soulevé.
+Les servomoteurs ne sont pas calibrés, ou une patte a été démontée depuis. Relancez **"Calibrate the servos"**, robot posé sur le dos sur une table plane.
 
 ### Le robot penche ou dérive en marchant
 
-Relancez **Calibrate the IMU**, robot posé sur un sol plan, sans le toucher.
+Relancez **"Calibrate the IMU"**, robot posé sur un sol plan, sans le toucher.
 
 ### Un servomoteur chauffe
 
@@ -98,7 +108,7 @@ La batterie est sous 10 % : la LED de statut de la carte mère et les LEDs des 1
 ### La carte mère ne répond pas
 
 * Vérifiez que la carte mère est allumée et bien enfichée sur le Raspberry Pi.
-* En ligne de commande, vérifiez que l'application web ne tient pas le port série : passez en **Developer mode**.
+* En ligne de commande, les commandes empruntent d'elles-mêmes le port série à chromapid. Si l'une d'elles le dit occupé, un autre programme le tient (un script en `backend="hardware"`, par exemple) : arrêtez-le.
 
 ### Le firmware et le SDK ne se comprennent pas
 
@@ -106,7 +116,7 @@ Le diagnostic indique que le firmware est trop ancien ou que les versions du pro
 
 ### La mise à jour du firmware a été interrompue
 
-Relancez **Update the firmware**, et laissez la carte mère allumée jusqu'à la fin.
+Relancez **"Flash the firmware"**, et laissez la carte mère allumée jusqu'à la fin.
 
 ## Son et image
 
@@ -127,7 +137,7 @@ La manette doit être en mode appairage (sa lumière clignote rapidement) **avan
 
 ## Anneau de LEDs rouge
 
-Si l'anneau s'allume en rouge, l'application web s'est arrêtée sur une erreur. Redémarrez le robot. Si cela se reproduit, envoyez un rapport de support sur Discord.
+Si l'anneau s'allume en rouge, chromapid, le programme qui pilote Chromapi, s'est arrêté sur une erreur : il redémarre seul. Sinon, redémarrez le robot. Si cela se reproduit, envoyez un rapport de support sur Discord.
 
 ## FAQ
 
@@ -137,7 +147,7 @@ Le logiciel est prévu pour les Raspberry Pi 4, 5 et Zero 2 W, mais tous les ess
 
 ### Combien de temps dure la batterie ?
 
-Environ 2 heures selon l'usage, pour 3 heures de charge.
+De 1 h 10 en marche continue en vitesse nominale à environ 2 h si le robot marche lentement ou reste debout, pour 3 heures de charge.
 
 ### Faut-il les microinterrupteurs des pieds ?
 

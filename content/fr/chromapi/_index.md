@@ -28,9 +28,9 @@ seo:
     <img loading="lazy" decoding="async" src="/chroma/gifs/chromapi.gif" alt="Chromapi Dance" />
 </p>
 
-Tout ce qui est présenté ici est voulu **open source**: l’idée est de partager ce que j’apprends et construis au fil du développement de Chromapi, afin que chacun puisse s’en inspirer, expérimenter avec, ou aller plus loin. La seule limite est votre imagination (et peut-être le hardware) !
+Tout ce qui est présenté ici est voulu **open source** : l’idée est de partager ce que j’apprends et construis au fil du développement de Chromapi, afin que chacun puisse s’en inspirer, expérimenter avec, ou aller plus loin. La seule limite est votre imagination (et peut-être le hardware) !
 
-## Par où commencer?
+## Par où commencer ?
 
 {{< card-grid >}}
 {{< link-card src="outline/rocket" title="Premiers pas" description="Installer le logiciel et démarrer mon robot" href="/chromapi/getting-started" >}}
@@ -249,8 +249,8 @@ La feuille de route permet de présenter la progression actuelle des étapes de 
 
 ## Rejoignez la communauté !
 
-Les questions, retours et contributions seront toujours la bienvenue ! N'hésitez pas à ouvrir
-une [issue](https://github.com/Mowibox/chromapi/issues) sur l'un des repository, ou à venir
+Les questions, retours et contributions seront toujours les bienvenus ! N'hésitez pas à ouvrir
+une [issue](https://github.com/Mowibox/chromapi/issues) sur l'un des dépôts, ou à venir
 en discuter directement sur le [Discord](https://discord.gg/SUQTs6QV3M) de Chroma.
 
 <p align="center">

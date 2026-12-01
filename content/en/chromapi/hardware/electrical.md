@@ -43,7 +43,7 @@ Chromapi has a USB-C charging port, directly on the motherboard. The board also 
 
 | Property | Value |
 | :--- | :--- |
-| Battery life | Around 2 h depending on the application |
+| Battery life | About 2 h depending on use |
 | Charging time | 3 h |
 
 ## Power monitoring

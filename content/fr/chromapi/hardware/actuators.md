@@ -24,12 +24,12 @@ seo:
 
 | Propriété | Valeur |
 | :--- | :--- |
-| Modèle | Feetech STS3215-C001 (version 7,4V) |
+| Modèle | Feetech STS3215-C001 (version 7,4 V) |
 | Quantité | 12 |
-| Tension d'alimentation | ≈ 6,0-8,4V |
+| Tension d'alimentation | ≈ 6,0-8,4 V |
 | Rapport de réduction | 1:345 |
-| Couple de blocage | 19,5 kg.cm à 7,4V |
-| Vitesse à vide | 0,22 s/60° à 7,4V |
+| Couple de blocage | 19,5 kg.cm à 7,4 V |
+| Vitesse à vide | 0,22 s/60° à 7,4 V |
 | Poids | 55 g |
 | Capteur de position | Encodeur magnétique 12 bits (4096 pas/tour, ≈ 0,088°/pas) |
 | Retours disponibles | Position, vitesse, charge, tension, température, courant |

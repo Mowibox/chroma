@@ -20,22 +20,22 @@ seo:
    robots: "index, follow"
 ---
 
-Cette page présente les différentes pièces à acheter pour construire Chromapi soi-même. Pour le détail des composants montés sur la carte mère voir la [Liste de matériel du PCB]({{< relref "chromapi/build/pcb-bom/" >}}).
+Cette page présente les différentes pièces à acheter pour construire Chromapi soi-même. Pour le détail des composants montés sur la carte mère, voir la [liste de matériel du PCB]({{< relref "chromapi/build/pcb-bom/" >}}).
 
 {{< callout context="note" title="Notes" >}}
 
 * Les prix sont basés sur des achats en France, donc les prix et les frais de livraison peuvent varier en fonction du pays d'achat et des disponibilités. Les informations tarifaires concernant les autres pays pourront être ajoutées au fur et à mesure.
 * Certaines pièces ne peuvent être vendues que par lot, ce qui explique certains prix totaux.
-* Contrairement aux autres composants de la liste, le PCB est une pièce que vous devez faire fabriquer. Le design open source est disponible sur GitHub et peut être commandé et assemblé chez n'importe quel fabricant de PCB. Son prix est d'environ 60€.
+* Contrairement aux autres composants de la liste, le PCB est une pièce que vous devez faire fabriquer. Le design open source est disponible sur GitHub et peut être commandé et assemblé chez n'importe quel fabricant de PCB. Son prix est d'environ 60 €.
 * La v1 de Chromapi n'utilise pas les microinterrupteurs, donc vous pouvez vous en affranchir !
 {{< /callout >}}
 
 | Composant | Qté | Prix unitaire | Prix total | Référence | Fabricant | Fournisseur |
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
 | Batteries 18650 | 2 | 3,99 € | 7,98 € | INR18650-P28A | Molicel | [Nkon](https://www.nkon.nl/fr/molicel-inr18650-p28a-2800mah-35a.html) |
-| Support pour Batteries 18650 | 1 | 2,14 € | 2,14 € | HP157-BATTERY-TRAY | Radiomaster | [Radiomaster](https://radiomasterrc.com/products/replacement-2x18650-battery-tray-for-tx8-tx12-tx16) |
+| Support pour batteries 18650 | 1 | 2,14 € | 2,14 € | HP157-BATTERY-TRAY | Radiomaster | [Radiomaster](https://radiomasterrc.com/products/replacement-2x18650-battery-tray-for-tx8-tx12-tx16) |
 | Interrupteur d'alimentation | 1 | 0,63 € | 6,30 € | B0CH3JCQM5 | Rebower | [Amazon](https://www.amazon.fr/dp/B0CH3JCQM5?psc=1&ref=ppx_yo2ov_dt_b_product_details) |
-| Raspberry Pi[^1] | 1 | 66,30€ | 66,30€ | Raspberry Pi 4 Modèle B | Raspberry Pi | [Kubii](https://www.kubii.com/fr/cartes-nano-ordinateurs/2771-raspberry-pi-4-modele-b-2gb-5056561800332.html) |
+| Raspberry Pi[^1] | 1 | 66,30 € | 66,30 € | Raspberry Pi 4 Modèle B | Raspberry Pi | [Kubii](https://www.kubii.com/fr/cartes-nano-ordinateurs/2771-raspberry-pi-4-modele-b-2gb-5056561800332.html) |
 | Carte SD | 1 | 16,20 € | 16,20 € | Ultra microSDHC 32 Go | SanDisk | [Kubii](https://www.kubii.com/fr/support-de-stockage/2794-1488-carte-micro-sd-sandisk-classe-10-3272496311411.html#/capacite_de_stockage-32_gb) |
 | Servomoteur[^3] | 12 | 19,67 € | 235,98 € | STS3215-C001 | Feetech | [AliExpress](https://fr.aliexpress.com/item/1005008958679306.html) |
 | Caméra[^2] | 1 | 19,49 € | 19,49 € | IMX219-D160 | Waveshare | [Amazon](https://www.amazon.fr/Waveshare-IMX219-D160-Compatible-Supporting-Resolution/dp/B07H2D4WYR/ref=sr_1_1?__mk_fr_FR=%C3%85M%C3%85%C5%BD%C3%95%C3%91&sr=8-1) |
@@ -57,8 +57,8 @@ Cette page présente les différentes pièces à acheter pour construire Chromap
 
 {{< chromapi3d explode >}}
 
-[^1]: L'architecture logicielle a été conçue pour s'adapter aux Raspberry Pi 4, 5 et 2W. Il faut noter qu'actuellement, tous les tests ont été réalisés avec une Raspberry Pi 4 Model B 8Go RAM donc quelques adaptations sont à prévoir pour les autres modèles.
+[^1]: L'architecture logicielle a été conçue pour s'adapter aux Raspberry Pi 4, 5 et Zero 2 W. Il faut noter qu'actuellement, tous les tests ont été réalisés avec un Raspberry Pi 4 Model B 8 Go de RAM, donc quelques adaptations sont à prévoir pour les autres modèles.
 [^2]: Cette caméra est vendue sans support (Raspberry Pi Camera Module v2) : vous pouvez acheter une caméra équipée d'un module équivalent et remplacer l'IMX219-D160 par celle-ci, ou ne pas acheter l'IMX219-D160 et directement utiliser la caméra de votre choix avec son support.
-[^3]: Veillez à bien choisir la version 7,4V. Les moteurs sont vendus par lot de 6 : il faut donc commander cette référence deux fois pour obtenir les 12 servomoteurs nécessaires.
-[^4]: Veillez à bien choisir la version à 18 LED avec le diamètre de 27mm.
+[^3]: Veillez à bien choisir la version 7,4 V. Les moteurs sont vendus par lot de 6 : il faut donc commander cette référence deux fois pour obtenir les 12 servomoteurs nécessaires.
+[^4]: Veillez à bien choisir la version à 18 LEDs avec un diamètre de 27 mm.
 [^5]: Prenez des lots de 10 : ils reviennent moins cher que les mêmes vis à l'unité. Les prix sont dégressifs, vérifiez-les sur la fiche au moment de commander.

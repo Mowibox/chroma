@@ -22,4 +22,4 @@ seo:
    robots: "index, follow"
 ---
 
-Coming soon!
+A problem with your Chromapi, or a new version to install? Start here. If you are still stuck, ask your question on [Discord](https://discord.gg/SUQTs6QV3M).

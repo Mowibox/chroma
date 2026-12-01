@@ -23,4 +23,4 @@ seo:
    robots: "index, follow"
 ---
 
-Coming soon!
+Technical specifications of the Chromapi platform, taken directly from the hardware design of [`chromapi_motherboard`](https://github.com/Mowibox/chromapi_motherboard).

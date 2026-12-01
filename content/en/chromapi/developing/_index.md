@@ -23,4 +23,4 @@ seo:
    robots: "index, follow"
 ---
 
-Coming soon!
+Chromapi is programmed in Python, with the same code in simulation and on the robot. Start with the simulation, which needs no robot, then follow the SDK tutorials.

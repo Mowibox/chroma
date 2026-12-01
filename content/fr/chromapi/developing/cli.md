@@ -4,7 +4,7 @@ slug: "ligne-de-commande"
 description: "La commande chromapi et ses outils."
 summary: "La commande chromapi et ses outils."
 date: 2026-11-12
-lastmod: 2026-11-22
+lastmod: 2026-11-28
 draft: false
 weight: 50
 toc: true
@@ -31,7 +31,7 @@ La commande `python -m chromapi` fonctionne aussi !
 {{< /callout >}}
 
 {{< callout context="danger" title="Attention !" icon="outline/alert-triangle" >}}
-Sur le robot réel, l'application web occupe le port série de la carte mère. Avant d'utiliser une commande qui communique avec la carte mère, arrêtez-la via **Settings › Power › Developer mode**. Pour la relancer, exécutez la commande `sudo systemctl start chromapi@$USER`, ou redémarrez le robot.
+Sur le robot réel, le port série de la carte mère appartient à chromapid, le programme qui pilote Chromapi. Les commandes qui communiquent avec la carte mère le lui empruntent d'elles-mêmes, puis le lui rendent : couchez d'abord Chromapi pour que les commandes acceptent de démarrer.
 {{< /callout >}}
 
 Les commandes qui communiquent avec la carte mère (`version`, `health`, `flash`, `calibrate`) acceptent `--port` si celle-ci n'est pas sur le port série par défaut, `/dev/ttyAMA0`.
@@ -40,8 +40,8 @@ Les commandes qui communiquent avec la carte mère (`version`, `health`, `flash`
 
 | Commande | Rôle |
 | :--- | :--- |
-| `chromapi run` | Démarrer Chromapi et son application web |
-| `chromapi sim` | Lancer la simulation à part, pour les scripts en `backend="sim-server"` |
+| `chromapi run` | Démarrer l'application web de Chromapi |
+| `chromapi sim` | Ouvrir la simulation, pour vos scripts (`with Chromapi() as robot:`) |
 | `chromapi version` | Voir les versions du SDK, du firmware et du protocole |
 | `chromapi health` | Vérifier l'état du robot |
 | `chromapi report` | Écrire un rapport de support |
@@ -54,7 +54,7 @@ Les commandes qui communiquent avec la carte mère (`version`, `health`, `flash`
 
 ## chromapi run
 
-Démarre le robot et son [application web]({{< relref "chromapi/getting-started/web-app/" >}}). Sur le robot, le service `chromapi@<utilisateur>` lance `chromapi run` automatiquement à l'allumage.
+Démarre l'[application web]({{< relref "chromapi/getting-started/web-app/" >}}). Sur le robot, deux services démarrent à l'allumage : `chromapid@<utilisateur>`, chromapid qui pilote le robot, et `chromapi@<utilisateur>`, qui lance `chromapi run`. L'application web relaie la page vers chromapid ; si chromapid s'arrête, la page reste accessible, avec le Wi-Fi, la mise à jour, le rapport et les boutons d'alimentation.
 
 ```bash
 chromapi run          # sur le robot
@@ -63,7 +63,7 @@ chromapi run --sim    # sur un PC, en simulation
 
 | Option | Effet |
 | :--- | :--- |
-| `--sim` | Robot simulé dans MuJoCo |
+| `--sim` | La simulation de ce PC, ouverte si elle ne l'est pas encore |
 | `--port` | Port de l'application (5000 par défaut) |
 | `--host` | Adresse d'écoute (`0.0.0.0` par défaut) |
 | `--no-camera` | Ne pas ouvrir la caméra |
@@ -73,11 +73,13 @@ chromapi run --sim    # sur un PC, en simulation
 
 ## chromapi sim
 
-Lance la [simulation]({{< relref "chromapi/developing/simulation/#garder-la-simulation-ouverte" >}}) seule, sur votre ordinateur. Vos scripts s'y connectent avec `backend="sim-server"`, et peuvent s'arrêter et se relancer sans la fermer.
+Ouvre la [simulation]({{< relref "chromapi/developing/simulation/" >}}) sur votre ordinateur : chromapid, qui pilote un Chromapi simulé. Vos scripts la pilotent avec `with Chromapi() as robot:`, et peuvent s'arrêter et se relancer sans la fermer.
 
 ```bash
 chromapi sim
 ```
+
+`chromapi sim` est le raccourci de `chromapid --sim`. Sur le robot, le service `chromapid@<utilisateur>` lance `chromapid`, qui pilote le vrai robot et reçoit aussi les commandes du réseau du robot (port TCP 7447, sans mot de passe) : vos scripts le pilotent depuis votre ordinateur.
 
 | Option | Effet |
 | :--- | :--- |
@@ -134,7 +136,7 @@ chromapi calibrate imu
 `calibrate servos` cherche le centre de chaque articulation en allant jusqu'à ses butées mécaniques.
 
 {{< callout context="danger" title="Attention !" icon="outline/alert-triangle" >}}
-Avant de lancer `calibrate servos`, soulevez le robot et placez-le dans un espace dégagé : aucune patte ne doit pouvoir toucher quoi que ce soit.
+Avant de lancer `calibrate servos`, posez le robot sur le dos sur une table plane, pattes en l'air, avec un peu d'espace libre autour : les pattes balaient large.
 {{< /callout >}}
 
 `calibrate imu` mesure l'inclinaison de la carte avec le sol pour y appliquer une correction : posez le robot sur un sol plan et ne le touchez pas.

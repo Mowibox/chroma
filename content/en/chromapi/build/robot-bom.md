@@ -51,12 +51,12 @@ This page lists the parts to buy to build Chromapi yourself. For details on the 
 | M2 threaded insert | 4 | — | €5.88 | M2 threaded insert, pack of 50 | Bolatus | [Amazon](https://www.amazon.fr/Bolatus-M2-filetage-plastique-dimprimante/dp/B0F2TGV78Y/ref=sr_1_10?sr=8-10) |
 | M3 threaded insert | 7 | — | €6.88 | M3 threaded insert, pack of 50 | Bolatus | [Amazon](https://www.amazon.fr/Bolatus-M2-filetage-plastique-dimprimante/dp/B0F2TFB847/ref=sr_1_10?sr=8-10) |
 | PLA filament (colour no. 1) | 989.61 g | €11.99 | €11.99 | PolyTerra PLA 1.75 mm, 1 kg spool, any colour | Polymaker | [3DJake](https://www.3djake.fr/polymaker/polyterra-pla-charcoal-black) |
-| White PLA filament (colour no. 2) | 4 g | €11.99 | €11.99 | PolyTerra PLA 1.75 mm, 1 kg spool, a different colour from the first | Polymaker | [3DJake](https://www.3djake.fr/polymaker/polyterra-pla-cotton-white) |
+| PLA filament (colour no. 2) | 4 g | €11.99 | €11.99 | PolyTerra PLA 1.75 mm, 1 kg spool, a different colour from the first | Polymaker | [3DJake](https://www.3djake.fr/polymaker/polyterra-pla-cotton-white) |
 | TPU filament | 14.44 g | €13.49 | €13.49 | Black TPU 95A 1.75 mm, 1 kg spool | Geeetech | [3DJake](https://www.3djake.fr/geeetech/tpu-black-1) |
 
 {{< chromapi3d explode >}}
 
-[^1]: The software architecture is designed to run on the Raspberry Pi 4, 5 and 2W. Note that all testing so far has been done on a Raspberry Pi 4 Model B with 8GB of RAM, so some adjustments are to be expected for the other models.
+[^1]: The software architecture is designed to run on the Raspberry Pi 4, 5 and Zero 2 W. Note that all testing so far has been done on a Raspberry Pi 4 Model B with 8GB of RAM, so some adjustments are to be expected for the other models.
 [^2]: This camera is sold without a mount (Raspberry Pi Camera Module v2): you can either buy a camera fitted with an equivalent module and replace the IMX219-D160 with it, or skip the IMX219-D160 and directly use the camera of your choice with its mount.
 [^3]: Make sure to pick the 7.4V version. The motors are sold in packs of 6: you therefore need to order this reference twice to get the 12 required servomotors.
 [^4]: Make sure to pick the 18-LED version with a 27mm diameter.

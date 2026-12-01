@@ -4,7 +4,7 @@ slug: "mouvements"
 description: "Jouer, créer et partager des mouvements."
 summary: "Jouer, créer et partager des mouvements."
 date: 2026-11-12
-lastmod: 2026-11-15
+lastmod: 2026-11-28
 draft: false
 weight: 40
 toc: true
@@ -32,7 +32,7 @@ from chromapi.chromapi import Chromapi
 from chromapi.locomotion.balance import BalanceMove
 from chromapi.locomotion.recorded_move import RecordedMoves
 
-with Chromapi(backend="mujoco", launch_viewer=True) as robot:
+with Chromapi(sim=True) as robot:
     robot.wake_up(wait=True)
 
     moves = RecordedMoves()
@@ -184,7 +184,7 @@ class Breathe(Move):
             command.target_angles[f"{leg}_2"] = self.start[f"{leg}_2"] + offset
 
 
-with Chromapi(backend="mujoco", launch_viewer=True) as robot:
+with Chromapi(sim=True) as robot:
     robot.wake_up(wait=True)
 
     robot.play_move(Breathe())
@@ -200,7 +200,7 @@ with Chromapi(backend="mujoco", launch_viewer=True) as robot:
 * `dt` : le temps écoulé depuis le tick précédent, en secondes.
 * `on_start()` et `on_stop()` sont appelées au début et à la fin du mouvement.
 
-`step()` tourne dans la boucle de contrôle : elle doit rester rapide, sans attente ni accès au réseau.
+`step()` tourne dans votre programme, au rythme de la boucle de contrôle (100 fois par seconde) : à chaque tick, ses consignes partent vers chromapid, qui les applique. Elle doit rester rapide, sans attente ni accès au réseau.
 
 `stop_move()` fige les articulations sur leur dernière consigne. Un seul mouvement est actif à la fois : en lancer un nouveau arrête le précédent.
 

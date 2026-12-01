@@ -28,15 +28,15 @@ L'assemblage complet de Chromapi est disponible via ce document Onshape :
 
 👉 [Chromapi - Modèle 3D](https://cad.onshape.com/documents/3b2f6609101a115f427bb3a2/w/dda5699ddfe216cfbe74c22b/e/50bb405a7750d04ab1c412db?renderMode=0&uiState=6a7266a5caff22fc791d5f8b)
 
-Les modèles utilisés pour la simulation (URDF et MuJoCo/MJCF) sont dans le repository `chromapi`:
+Les modèles utilisés pour la simulation (URDF et MuJoCo/MJCF) sont dans le dépôt `chromapi` :
 
 * Fichier URDF : [`src/chromapi/model/urdf`](https://github.com/Mowibox/chromapi/tree/main/src/chromapi/model/urdf)
-* Fichier MJCF :[`src/chromapi/model/mjcf`](https://github.com/Mowibox/chromapi/tree/main/src/chromapi/model/mjcf)
+* Fichier MJCF : [`src/chromapi/model/mjcf`](https://github.com/Mowibox/chromapi/tree/main/src/chromapi/model/mjcf)
 
 ## Carte mère (PCB)
 
 {{< chromapi3d pcb >}}
 
-Le fichier 3D du PCB se trouve dans le repository `chromapi_motherboard` :
+Le fichier 3D du PCB se trouve dans le dépôt `chromapi_motherboard` :
 
 👉 [`chromapi_motherboard/hardware/pcb_render`](https://github.com/Mowibox/chromapi_motherboard/tree/main/hardware/pcb_render)

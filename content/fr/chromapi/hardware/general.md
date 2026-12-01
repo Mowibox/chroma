@@ -29,7 +29,7 @@ seo:
 * Robot quadrupède à 12 degrés de liberté : 4 pattes de 3 DoF
 * 12 servomoteurs série Feetech STS3215 sur un bus unique à 1 Mbps
 * Carte mère personnalisée dédiée au temps réel : contrôle moteur, IMU et gestion de l'alimentation
-* Raspberry Pi 4 embarquée pour le contrôle haut niveau, la vision et l'audio
+* Raspberry Pi 4 embarqué pour le contrôle haut niveau, la vision et l'audio
 * Batterie 2S 18650 rechargeable en USB-C directement sur le robot
 * IMU, caméra grand-angle et microphone pour la perception
 * Haut-parleur et anneau de 18 LEDs RGB pour l'expressivité

@@ -3,7 +3,7 @@ title: "SDK installation"
 description: "Install the Chromapi Python SDK on your computer."
 summary: "Install the Chromapi Python SDK on your computer."
 date: 2026-11-12
-lastmod: 2026-11-22
+lastmod: 2026-11-28
 draft: false
 weight: 10
 toc: true
@@ -118,7 +118,7 @@ Save this program in a file named `my_script.py`. It makes the simulated robot s
 ```python
 from chromapi.chromapi import Chromapi
 
-with Chromapi(backend="mujoco", launch_viewer=True) as robot:
+with Chromapi(sim=True) as robot:
     robot.wake_up(wait=True)
     robot.rest(wait=True)
 ```
@@ -143,7 +143,7 @@ uv run python my_script.py
 {{< /tab >}}
 {{< /tabs >}}
 
-If all went well, a MuJoCo window opens and Chromapi stands up.
+If all went well, a MuJoCo window opens and Chromapi stands up. The window stays open after the script: run it again, it starts from there (see [simulation]({{< relref "chromapi/developing/simulation/" >}})).
 
 <p align="center">
     <img src="/chroma/gifs/chromapi_sdk_wake_up.gif" alt="Chromapi stands up then lies down in MuJoCo" />
@@ -153,12 +153,16 @@ Congratulations! You are all set to develop on Chromapi! Next, get familiar with
 
 ## On the robot
 
-If you want to test movements on a real robot, connect over SSH with the `chromapi` account and the password chosen during [installation]({{< relref "chromapi/getting-started/installation/" >}}).
+To test your movements on the real robot, replace `Chromapi(sim=True)` with `Chromapi()`, close the simulation, then run your script **from your computer**, on the same network as the robot:
+
+```bash
+python my_script.py
+```
+
+`Chromapi()` finds the robot on the network (`chromapi.local`) and says so (`driving chromapi-xxxx, the robot on the network`). With several robots on the network, name yours: `Chromapi(host="chromapi-xxxx.local")`.
+
+You can also run your script on the robot itself: connect over SSH with the `chromapi` account and the password chosen during [installation]({{< relref "chromapi/getting-started/installation/" >}}), copy your script there, then run it the same way.
 
 ```bash
 ssh chromapi@chromapi.local
 ```
-
-{{< callout context="danger" title="Warning!" icon="outline/alert-triangle" >}}
-The web app holds the motherboard's serial port. Before running your own programs on the robot, stop it with **Settings › Power › Developer mode**. You can restart it with `sudo systemctl start chromapi@$USER` or on the next power-up.
-{{< /callout >}}

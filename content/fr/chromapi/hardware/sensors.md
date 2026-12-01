@@ -28,7 +28,7 @@ Cette page liste l'ensemble des capteurs et périphériques embarqués sur Chrom
 | :--- | :--- | :--- | :--- |
 | Centrale inertielle (IMU) | BMI088 | SPI à 5 MHz | Carte mère |
 | Mesure de puissance | INA226 | I2C à 400 kHz | Carte mère |
-| Anneau LEDs | WS2812B | PWM + DMA à 800 kHz | Carte mère |
+| Anneau de LEDs | WS2812B | PWM + DMA à 800 kHz | Carte mère |
 | Caméra grand-angle | IMX219-D160 | CSI-2 | Raspberry Pi |
 | Haut-parleur | MAX98357A | I2S | Raspberry Pi |
 | Microphone | ICS-43434 | I2S | Raspberry Pi |
@@ -61,7 +61,7 @@ Cette page liste l'ensemble des capteurs et périphériques embarqués sur Chrom
 | Fonction | Composant | Détails |
 | :--- | :--- | :--- |
 | Amplificateur | MAX98357A | Amplificateur classe D I2S |
-| Haut-parleur | Xevtrak 4R3W | 4Ω, 3W |
+| Haut-parleur | Xevtrak 4R3W | 4 Ω, 3 W |
 | Microphone | ICS-43434 | Microphone MEMS numérique I2S |
 
 ## Anneau de LEDs RGB
@@ -78,7 +78,7 @@ Cette page liste l'ensemble des capteurs et périphériques embarqués sur Chrom
 | Propriété | Valeur |
 | :--- | :--- |
 | Modèle | Noctua NF-A4x10 PWM (40 × 40 × 10 mm) |
-| Alimentation | +5V |
+| Alimentation | +5 V |
 | Pilotage | PWM avec retour tachymétrique |
 
 ## Contacteurs de pied
