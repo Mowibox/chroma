@@ -6,9 +6,9 @@ docsearch({
   indexName: "mowiboxio",
   apiKey: "eac0e4796e0867dbc1c51ab466a9bc1f",
   searchParameters: {
-    // wrap your filter in its own array
+    // the crawler indexes <html lang> as-is ("en-US", "fr")
     facetFilters: [
-      [`lang:${window.siteLang}`]
+      [`lang:${document.documentElement.lang}`]
     ],
   },
 
