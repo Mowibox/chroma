@@ -18,9 +18,9 @@ seo:
    robots: "index, follow"
 ---
 
-First of all, ask the robot what is wrong: **"Settings › Diagnostics"** in the web app, or `chromapi health` over SSH. Each problem is named there, with what to do.
+Before reading this page, check what is wrong with Chromapi through **"Settings › Diagnostics"** in the web app, or `chromapi health` over SSH. Each problem is named there, with hints on what to do.
 
-If that is not enough, **"Settings › Help › Support report"** (or `chromapi report`) writes a report to attach to your message on [Discord](https://discord.gg/SUQTs6QV3M). It contains no password and no network configuration.
+If that is not enough, the **"Settings › Help › Support report"** option (or `chromapi report`) writes a report that you can attach to your message on [Discord](https://discord.gg/SUQTs6QV3M). It contains no password and no network configuration.
 
 ## Connection
 
@@ -46,7 +46,7 @@ A script drives Chromapi (see [SDK installation]({{< relref "chromapi/developing
 
 With no known network for 45 seconds, Chromapi makes its own Wi-Fi, named like the robot: join it, then choose your network in **"Settings › Network"** (see [Chromapi's own Wi-Fi]({{< relref "chromapi/getting-started/installation/#chromapis-own-wi-fi" >}})).
 
-Otherwise, check the network's name and password in the `network-config` file of the SD card: see [Adding Wi-Fi networks manually]({{< relref "chromapi/getting-started/installation/#adding-wi-fi-networks-manually" >}}). The Raspberry Pi 4 joins 2.4 GHz as well as 5 GHz networks. The app joins networks that only ask for a password: an enterprise network, which also asks for a username (WPA2-Enterprise), is set up over SSH with `nmcli`.
+Otherwise, check the network's name and password in the `network-config` file of the SD card: see [Adding Wi-Fi networks manually]({{< relref "chromapi/getting-started/installation/#adding-wi-fi-networks-manually" >}}). The Raspberry Pi 4 joins 2.4 GHz networks. The app joins networks that only ask for a password: an enterprise network, which also asks for a username (WPA2-Enterprise), is set up over SSH with `nmcli`.
 
 ### The browser shows a security warning
 
@@ -56,9 +56,9 @@ This is normal: each robot makes its own certificate, which the browser does not
 
 Over SSH, run `chromapi access reset`. The next visitor will choose a new code.
 
-### I see the camera but cannot drive
+### I see the camera but cannot drive Chromapi
 
-Only one device drives at a time. The others see the camera and the robot's state.
+Only one device drives at a time. The others see the camera and the robot's state. Check that nobody else is driving the robot and that you have no other windows open.
 
 ## Power
 
@@ -106,7 +106,7 @@ The battery is below 10%: the motherboard's status LED and the LEDs of the 12 se
 
 ### The motherboard does not answer
 
-* Check that the motherboard is on and properly plugged onto the Raspberry Pi.
+* Check that the motherboard is on and properly clipped onto the Raspberry Pi.
 * On the command line, the commands borrow the serial port from chromapid by themselves. If one of them says it is busy, another program holds it (a script with `backend="hardware"`, for example): stop it.
 
 ### The firmware and the SDK do not understand each other
@@ -146,7 +146,7 @@ The software is made for the Raspberry Pi 4, 5 and Zero 2 W, but all the tests w
 
 ### How long does the battery last?
 
-From 1 h 10 of continuous walking at full speed to about 2 h if the robot walks slowly or stands, for 3 hours of charging.
+From 1 h 10 of continuous walking at nominal speed to about 2 h if the robot walks slowly or stands, for 3 hours of charging.
 
 ### Are the foot microswitches needed?
 

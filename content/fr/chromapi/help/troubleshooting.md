@@ -19,9 +19,9 @@ seo:
    robots: "index, follow"
 ---
 
-Avant tout, demandez au robot ce qui ne va pas : **"Settings › Diagnostics"** dans l'application web, ou `chromapi health` en SSH. Chaque problème y est nommé, avec ce qu'il faut faire.
+Avant de consulter cette page, regardez sur Chromapi ce qui ne va pas via **"Settings › Diagnostics"** dans l'application web, ou `chromapi health` en SSH. Chaque problème y est nommé, avec des pistes sur ce qu'il faut faire.
 
-Si cela ne suffit pas, **"Settings › Help › Support report"** (ou `chromapi report`) écrit un rapport à joindre à votre message sur [Discord](https://discord.gg/SUQTs6QV3M). Il ne contient ni mot de passe ni configuration réseau.
+Si cela ne suffit pas, l'option **"Settings › Help › Support report"** (ou `chromapi report`) écrit un rapport que vous pourrez joindre à votre message sur [Discord](https://discord.gg/SUQTs6QV3M). Il ne contient ni mot de passe ni configuration réseau.
 
 ## Connexion
 
@@ -47,7 +47,7 @@ Un script pilote Chromapi (voir l'[installation du SDK]({{< relref "chromapi/dev
 
 Sans réseau connu pendant 45 secondes, Chromapi crée son propre Wi-Fi, au nom du robot : rejoignez-le, puis choisissez votre réseau dans **"Settings › Network"** (voir [Le Wi-Fi de Chromapi]({{< relref "chromapi/getting-started/installation/#le-wi-fi-de-chromapi" >}})).
 
-Sinon, vérifiez le nom et le mot de passe du réseau dans le fichier `network-config` de la carte SD : voir [Ajouter manuellement des réseaux Wi-Fi]({{< relref "chromapi/getting-started/installation/#ajouter-manuellement-des-réseaux-wi-fi" >}}). Le Raspberry Pi 4 rejoint le 2,4 GHz comme le 5 GHz. L'application rejoint les réseaux à mot de passe seul : un réseau d'entreprise, qui demande aussi un identifiant (WPA2-Enterprise), se configure en SSH avec `nmcli`.
+Sinon, vérifiez le nom et le mot de passe du réseau dans le fichier `network-config` de la carte SD : voir [Ajouter manuellement des réseaux Wi-Fi]({{< relref "chromapi/getting-started/installation/#ajouter-manuellement-des-réseaux-wi-fi" >}}). Le Raspberry Pi 4 rejoint les réseaux en 2,4 GHz. L'application rejoint les réseaux à mot de passe seul : un réseau d'entreprise, qui demande aussi un identifiant (WPA2-Enterprise), se configure en SSH avec `nmcli`.
 
 ### Le navigateur affiche un avertissement de sécurité
 
@@ -57,9 +57,9 @@ C'est normal : chaque robot fabrique son propre certificat, que le navigateur ne
 
 En SSH, lancez `chromapi access reset`. Le prochain visiteur choisira un nouveau code.
 
-### Je vois la caméra mais je ne peux pas piloter
+### Je vois la caméra mais je ne peux pas piloter Chromapi
 
-Un seul appareil pilote à la fois. Les autres voient la caméra et l'état du robot.
+Un seul appareil pilote à la fois. Les autres voient la caméra et l'état du robot. Vérifiez qu'un autre utilisateur ne pilote pas le robot et que vous n'avez pas d'autres fenêtres ouvertes.
 
 ## Alimentation
 
@@ -84,7 +84,7 @@ Sous 10 % de batterie, Chromapi ne démarre plus de marche. Rechargez-le.
 `chromapi health` nomme l'articulation et son identifiant.
 
 * Vérifiez le câble du servomoteur et celui du servomoteur précédent dans la patte.
-* Si la vérification signale un servomoteur sur un identifiant inattendu, il n'a pas reçu le sien : refaites **"Set up new servos"** pour ce servomoteur.
+* Si la vérification signale un servomoteur sur un identifiant inattendu, il n'a pas reçu le sien : relancez **"Set up new servos"** pour ce servomoteur.
 * Deux servomoteurs avec le même identifiant ne répondent ni l'un ni l'autre correctement : débranchez-en un et reconfigurez l'autre.
 
 ### Le robot est de travers ou une patte est décalée
@@ -107,7 +107,7 @@ La batterie est sous 10 % : la LED de statut de la carte mère et les LEDs des 1
 
 ### La carte mère ne répond pas
 
-* Vérifiez que la carte mère est allumée et bien enfichée sur le Raspberry Pi.
+* Vérifiez que la carte mère est allumée et bien clipsée sur le Raspberry Pi.
 * En ligne de commande, les commandes empruntent d'elles-mêmes le port série à chromapid. Si l'une d'elles le dit occupé, un autre programme le tient (un script en `backend="hardware"`, par exemple) : arrêtez-le.
 
 ### Le firmware et le SDK ne se comprennent pas

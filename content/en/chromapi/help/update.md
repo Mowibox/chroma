@@ -18,38 +18,74 @@ seo:
    robots: "index, follow"
 ---
 
-Chromapi has two pieces of software to keep up to date: the **SDK**, on the Raspberry Pi, and the **firmware**, on the motherboard. The firmware ships with the SDK: update the SDK first, then the firmware.
+Chromapi has two pieces of software to keep up to date: the **SDK**, on the Raspberry Pi, and the **firmware**, on the motherboard. In general, the firmware ships with its matching SDK: update the SDK first, then the firmware.
 
-## Checking the installed versions
+## Installed versions
 
-In the web app, **"Settings › About"** shows the SDK and firmware versions. Over SSH:
+{{< tabs "versions" >}}
+{{< tab "Web app" >}}
+
+**"Settings › About"** shows the SDK and firmware versions:
+
+<p align="center">
+    <img loading="lazy" decoding="async" src="/chroma/images/chromapi/chromapi_first_start3.png" alt="Settings › About" width="380" />
+</p>
+
+{{< /tab >}}
+{{< tab "Command line" >}}
+
+Over SSH, the command below shows the SDK and firmware versions:
 
 ```bash
 chromapi version
 ```
 
+{{< /tab >}}
+{{< /tabs >}}
+
 ## Updating the SDK
 
-Since version 1.1.0, Chromapi updates in one click:
+Since version 1.1.0, Chromapi updates in a few clicks from the web app, or with a single command:
 
-1. Lay the robot down.
-2. When a new version exists, a pink dot appears on the gear button, and **"Settings › Updates"** offers **"Update Chromapi"**.
-3. The robot downloads the version, checks its signature, installs it with its system files (services, network), then restarts. Keep it switched on until the end: the page comes back by itself.
+{{< tabs "sdk" >}}
+{{< tab "Web app" >}}
 
-Over SSH:
+{{< steps >}}
+{{< step >}}
+When a new update is available, a pink dot shows it.
+
+<p align="center">
+    <img loading="lazy" decoding="async" src="/chroma/images/chromapi/chromapi_update1.png" alt="Settings › Updates: a Chromapi update is available" width="380" />
+</p>
+{{< /step >}}
+{{< step >}}
+To update Chromapi, first lay it down, then in **"Settings › Updates"**, press **"Update Chromapi"**.
+{{< /step >}}
+{{< step >}}
+The robot downloads the version, checks its signature, installs it with its system files (services, network), then restarts. Keep it switched on until the end: the page reloads by itself.
+{{< /step >}}
+{{< /steps >}}
+
+{{< /tab >}}
+{{< tab "Command line" >}}
+
+Lay Chromapi down, then over SSH:
 
 ```bash
 chromapi update           # installs the latest version, after confirmation
 chromapi update --check   # only says whether a newer version exists
 ```
 
+{{< /tab >}}
+{{< /tabs >}}
+
 {{< callout context="note" title="Security" icon="outline/shield-check" >}}
-Only the versions signed by the Chromapi team are installed, and never an older one. If the new version does not start, the robot goes back to the previous one by itself after a few boots.
+Only the versions signed by the Chromapi team (by "team" I mean myself) are installed, and never an older one. If the new version does not start, the robot goes back to the previous one by itself after a few boots.
 {{< /callout >}}
 
-### From a 1.0.x version
+### Updating from a version older than 1.1.0
 
-The 1.0.x versions do not have this button yet. Update them once over SSH, then the button takes over:
+In the web app, the versions before 1.1.0 (1.0.x) do not have the SDK update feature yet. Update them once over SSH, then the button takes over for future updates:
 
 ```bash
 cd ~/chromapi
@@ -59,29 +95,48 @@ git checkout v1.1.0
 sudo reboot
 ```
 
-{{< callout context="note" title="Note" icon="outline/info-circle" >}}
-Your calibrations are kept: they are saved apart, in `~/.config/chromapi/calibration.yaml`.
+{{< callout context="caution" title="Tip" icon="outline/bulb" >}}
+Your Chromapi calibrations are kept across updates: they are saved apart, in `~/.config/chromapi/calibration.yaml`.
 {{< /callout >}}
 
 ## Flashing the firmware
 
-When the SDK contains a newer firmware than the motherboard's, the web app says so.
+When the SDK contains a newer firmware than the motherboard's, the web app also shows it with a pink dot. To flash the new firmware:
 
-1. Lay the robot down: the servos go limp during the operation.
-2. In **"Settings › Updates"**, run **"Flash the firmware"**.
-3. Keep the motherboard on until the end.
+{{< tabs "firmware" >}}
+{{< tab "Web app" >}}
 
-On the command line, robot lying down:
+{{< steps >}}
+{{< step >}}
+Lay Chromapi down: the servos go limp during the operation.
+{{< /step >}}
+{{< step >}}
+In **"Settings › Updates"**, run **"Flash the firmware"**.
+{{< /step >}}
+{{< step >}}
+Keep the motherboard on until the end.
+{{< /step >}}
+{{< /steps >}}
+
+{{< /tab >}}
+{{< tab "Command line" >}}
+
+Lay Chromapi down (the servos go limp during the operation), then over SSH:
 
 ```bash
 chromapi flash
 ```
 
+{{< /tab >}}
+{{< /tabs >}}
+
 {{< callout context="danger" title="Warning" icon="outline/alert-square-rounded" >}}
 Never cut the power during the firmware update. If it is interrupted, run it again.
 {{< /callout >}}
 
-## Checking
+## Checking the versions
+
+Check the installed versions with the following commands:
 
 ```bash
 chromapi version
