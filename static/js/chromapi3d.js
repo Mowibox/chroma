@@ -110,7 +110,7 @@ const load = file => (loads[file] ??= loader.loadAsync(new URL(file, MODELS).hre
   // All at once: one change of look, not a flicker part by part.
   Promise.all([...users.keys()].map(creased)).then(gs => {
     const mats = new Set();
-    [...users.values()].forEach((ms, i) => (roundOf(gs[i]), ms.forEach(o => ((o.geometry = gs[i]), mats.add(o.material)))));
+    [...users.values()].forEach((ms, i) => ms.forEach(o => ((o.geometry = gs[i]), mats.add(o.material), o.userData.form && roundOf(o))));
     for (const m of mats) (m.flatShading = false), (m.needsUpdate = true);
   });
   return model;
@@ -371,10 +371,15 @@ async function explode(el) {
 }
 
 // ---- cartoon: the robot that looks at you ----
+// The look of chromapi-presentation-video (LOOK in its src/chromapi.js). width:
+// the outline's, px for a 1080 px tall view, in the film's shot at NEAR px per
+// metre; it follows the robot's size on screen by widthZoom (cartoon()).
+const WIDTH = 10.5, WIDTH_ZOOM = 0.7, NEAR = 540 / Math.tan(Math.PI / 12) / 0.95;
 const LOOK = {
-  width: { value: 7 }, light: { value: 0 }, halftone: { value: 1 }, cell: { value: 8 }, lit: { value: 0.9 },
-  ink: { value: new THREE.Color(0.72, 0.58, 0.88) }, face: { value: 1 },
-  round: { value: 0.8 }, keyDir: { value: new THREE.Vector3(-0.5, 0.75, 0.45).normalize() }, key: { value: 0.6 }, falloff: { value: 0.5 },
+  width: { value: WIDTH }, alpha: { value: 0.8 }, gain: { value: 1.6 }, light: { value: 0 },
+  halftone: { value: 1 }, cell: { value: 8 }, dot: { value: 0.6 }, lit: { value: 0.9 },
+  ink: { value: new THREE.Color(0.687, 0.508, 0.892) }, face: { value: 0.7 },
+  round: { value: 0.8 }, keyDir: { value: new THREE.Vector3(-0.5, 0.75, 0.45).normalize() }, key: { value: 0.55 }, falloff: { value: 0.35 },
 };
 const STENCIL = { stencilWrite: true, stencilRef: 1, stencilZPass: THREE.ReplaceStencilOp };
 const HULL_VS = `uniform float uWidth;
@@ -383,20 +388,28 @@ const HULL_VS = `uniform float uWidth;
     p.xyz += normalize(normalMatrix * normal) * uWidth / 540.0 * -p.z / projectionMatrix[1][1];
     gl_Position = projectionMatrix * p;
   }`;
-const HULL_FS = `uniform vec3 uDark; uniform vec3 uLite; uniform float uLight;
-  void main() { gl_FragColor = vec4(mix(uDark, uLite, uLight), 0.88);
+const HULL_FS = `uniform vec3 uDark; uniform vec3 uLite; uniform float uLight; uniform float uAlpha; uniform float uGain;
+  void main() { gl_FragColor = vec4(mix(uDark, uLite, uLight) * uGain, uAlpha);
   #include <colorspace_fragment>
   }`;
+// A part's outline: its own hue, always darker than it; a grey, white or black
+// part leans to violet. lite: on the dark theme.
+function hullColors(color) {
+  const { h, s, l } = color.getHSL({}, THREE.SRGBColorSpace);
+  const grey = s < 0.15;
+  const rgb = (a, b) => ({ value: new THREE.Color().setHSL(grey ? 0.77 : h, a, b, THREE.SRGBColorSpace) });
+  return { uDark: rgb(grey ? 0.34 : Math.max(0.3, 0.65 * s), 0.07 + (grey ? 0.14 : 0.26) * l), uLite: rgb(grey ? 0.6 : 0.45, 0.82) };
+}
 const hullMats = new Map();
 function hullMat(mat) {
   if (!hullMats.has(mat)) {
-    const hsl = (mat.color ?? new THREE.Color(0.5, 0.5, 0.5)).getHSL({});
     hullMats.set(mat, new THREE.ShaderMaterial({
       uniforms: {
         uWidth: LOOK.width,
         uLight: LOOK.light,
-        uDark: { value: new THREE.Color().setHSL(hsl.h, Math.min(1, hsl.s * 1.3), 0.06 + hsl.l * 0.12) },
-        uLite: { value: new THREE.Color().setHSL(hsl.h, hsl.s * 0.5, 0.82) },
+        uAlpha: LOOK.alpha,
+        uGain: LOOK.gain,
+        ...hullColors(mat.color ?? new THREE.Color(0.5, 0.5, 0.5)),
       },
       vertexShader: HULL_VS,
       fragmentShader: HULL_FS,
@@ -420,28 +433,50 @@ function smoothOf(g) {
   }
   return smooth.get(g);
 }
-// A geometry's aRound attribute: each vertex's direction from the middle of its box.
-function roundOf(g) {
-  if (g.hasAttribute('aRound')) return;
-  const pos = g.getAttribute('position');
-  const c = new THREE.Box3().setFromBufferAttribute(pos).getCenter(new THREE.Vector3());
-  const a = new THREE.BufferAttribute(new Float32Array(pos.count * 3), 3);
-  for (let i = 0; i < pos.count; i++) a.setXYZ(i, ..._v.fromBufferAttribute(pos, i).sub(c).normalize().toArray());
-  g.setAttribute('aRound', a);
+// A mesh's geometry with its aRound attribute: each vertex from the middle of
+// its form (userData.form, the mesh's frame). A copy per mesh, the other
+// attributes shared (the 12 servos are one geometry).
+function roundOf(o) {
+  const pos = o.geometry.getAttribute('position'), c = o.userData.form;
+  const a = new Float32Array(pos.count * 3);
+  for (let i = 0; i < pos.count; i++) _v.fromBufferAttribute(pos, i).sub(c).toArray(a, 3 * i);
+  const g = new THREE.BufferGeometry().setIndex(o.geometry.index);
+  for (const [name, at] of Object.entries(o.geometry.attributes)) g.setAttribute(name, at);
+  o.geometry = g.setAttribute('aRound', new THREE.BufferAttribute(a, 3));
+}
+// The forms the shade follows: the parts fixed together lit as one (the case,
+// each leg segment), the parts within the case each on their own.
+function formsOf(model, meshes) {
+  model.updateMatrixWorld(true);
+  const alone = Object.entries(PARTS).flatMap(([name, p]) => (['top', 'case', 'servo'].includes(name) ? [] : p.files));
+  const boxes = new Map();
+  const of = meshes.map(o => {
+    // A link: under its joint (x_origin > x > link), or the chassis.
+    let link = o, part = o;
+    while (link.parent && link.name !== 'chassis_assembly' && !/_origin$/.test(link.parent.parent?.name)) (part = link), (link = link.parent);
+    const name = part.name.replace(/_\d+$/, '');
+    const key = alone.includes(name) ? name : link;
+    const toLink = link.matrixWorld.clone().invert().multiply(o.matrixWorld);
+    o.geometry.computeBoundingBox();
+    if (!boxes.has(key)) boxes.set(key, new THREE.Box3());
+    boxes.get(key).union(o.geometry.boundingBox.clone().applyMatrix4(toLink));
+    return [o, key, toLink];
+  });
+  for (const [o, key, m] of of) o.userData.form = boxes.get(key).getCenter(new THREE.Vector3()).applyMatrix4(m.invert());
 }
 // Which faces are in the shade: the real light. Where on them, and how big the
 // dots: the rounded part's. One pixel of anti-aliasing on the pattern.
 const HALFTONE = `
   vec3 hw = vec3(0.299, 0.587, 0.114);
   float light = dot(reflectedLight.directDiffuse + reflectedLight.indirectDiffuse, hw) / max(dot(diffuseColor.rgb, hw), 1e-3);
-  vec3 rn = dot(vRound, vRound) > 0.25 ? normalize(mix(normal, normalize(vRound), uRound)) : normal;
+  vec3 rn = dot(vRound, vRound) > 1e-9 ? normalize(mix(normal, normalize(vRound), uRound)) : normal;
   float sh = smoothstep(0.0, 0.35, 1.0 - light / uLit) * clamp((uKey - (dot(rn, uKeyDir) * 0.5 + 0.5)) / uFalloff, 0.0, 1.0);
   sh *= 1.0 - uFace * smoothstep(0.25, 0.7, dot(normal, normalize(vViewPosition)));
   vec2 hg = mat2(0.7071, -0.7071, 0.7071, 0.7071) * gl_FragCoord.xy / uCell;
   float aa = 0.7 / uCell;
   vec3 chroma = outgoingLight / max(dot(outgoingLight, hw), 1e-4);
   float grey = smoothstep(0.15, 0.4, 1.0 - min(chroma.r, min(chroma.g, chroma.b)) / max(chroma.r, max(chroma.g, chroma.b)));
-  outgoingLight *= mix(vec3(1.0), mix(uInk, vec3(dot(uInk, hw)), grey), uHalftone * (1.0 - smoothstep(-aa, aa, length(fract(hg) - 0.5) - 0.85 * sqrt(sh) + aa)));
+  outgoingLight *= mix(vec3(1.0), mix(uInk, vec3(dot(uInk, hw)), grey), uHalftone * (1.0 - smoothstep(-aa, aa, length(fract(hg) - 0.5) - uDot * sqrt(sh) + aa)));
   #include <opaque_fragment>`;
 const toned = new WeakSet();
 function halftone(mat) {
@@ -449,8 +484,8 @@ function halftone(mat) {
   toned.add(mat);
   Object.assign(mat, STENCIL, { stencilFunc: THREE.AlwaysStencilFunc });
   mat.onBeforeCompile = sh => {
-    Object.assign(sh.uniforms, { uHalftone: LOOK.halftone, uCell: LOOK.cell, uLit: LOOK.lit, uInk: LOOK.ink, uFace: LOOK.face, uRound: LOOK.round, uKeyDir: LOOK.keyDir, uKey: LOOK.key, uFalloff: LOOK.falloff });
-    sh.fragmentShader = 'varying vec3 vRound; uniform float uHalftone; uniform float uCell; uniform float uLit; uniform vec3 uInk; uniform float uFace; uniform float uRound; uniform vec3 uKeyDir; uniform float uKey; uniform float uFalloff;\n' + sh.fragmentShader.replace('#include <opaque_fragment>', HALFTONE);
+    Object.assign(sh.uniforms, { uHalftone: LOOK.halftone, uCell: LOOK.cell, uDot: LOOK.dot, uLit: LOOK.lit, uInk: LOOK.ink, uFace: LOOK.face, uRound: LOOK.round, uKeyDir: LOOK.keyDir, uKey: LOOK.key, uFalloff: LOOK.falloff });
+    sh.fragmentShader = 'varying vec3 vRound; uniform float uHalftone; uniform float uCell; uniform float uDot; uniform float uLit; uniform vec3 uInk; uniform float uFace; uniform float uRound; uniform vec3 uKeyDir; uniform float uKey; uniform float uFalloff;\n' + sh.fragmentShader.replace('#include <opaque_fragment>', HALFTONE);
     sh.vertexShader = 'attribute vec3 aRound; varying vec3 vRound;\n' + sh.vertexShader.replace('#include <begin_vertex>', '#include <begin_vertex>\n vRound = normalMatrix * aRound;');
   };
   mat.customProgramCacheKey = () => 'halftone';
@@ -458,13 +493,14 @@ function halftone(mat) {
 function toon(model) {
   const meshes = [];
   model.traverse(o => o.isMesh && meshes.push(o));
+  formsOf(model, meshes);
   for (const o of meshes) {
     halftone(o.material);
-    roundOf(o.geometry);
     const h = new THREE.Mesh(smoothOf(o.geometry.welded ?? o.geometry), hullMat(o.material));
     h.raycast = () => {};
     h.renderOrder = 1;
     o.add(h);
+    roundOf(o);
   }
 }
 
@@ -534,7 +570,8 @@ async function cartoon(el) {
     const f = model.getObjectByName(`${l}_foot`);
     return [l, { f, at: root.worldToLocal(f.getWorldPosition(new THREE.Vector3())) }];
   }));
-  frame(s, model, new THREE.Vector3(0.55, 0.55, 1), { padX: 0.98, padY: 0.97 });
+  const target = frame(s, model, new THREE.Vector3(0.55, 0.55, 1), { padX: 0.98, padY: 0.97 });
+  LOOK.width.value = WIDTH * ((s.camera.projectionMatrix.elements[5] * 540) / s.camera.position.distanceTo(target) / NEAR) ** WIDTH_ZOOM;
 
   // Feet back on their marks (cyclic coordinate descent, knee first).
   const _t = new THREE.Vector3(), _p = new THREE.Vector3(), _e = new THREE.Vector3(), _x = new THREE.Vector3();
