@@ -251,3 +251,9 @@ blockquote {
     }
   }
 }
+
+/* Center Mermaid diagrams narrower than the content column (e.g. vertical flowcharts) */
+.mermaid svg {
+  display: block;
+  margin: 0 auto;
+}

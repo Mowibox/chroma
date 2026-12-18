@@ -25,7 +25,7 @@ seo:
 **Chromapi** est un robot quadrupède que je conçois, construis et documente de zéro, en allant de la conception électronique au développement logiciel, en passant par la modélisation 3D et l'intelligence artificielle. Je l'ai pensé comme une plateforme de recherche qui permet d'explorer les concepts fondamentaux en robotique, comme la locomotion, l'apprentissage par renforcement et l'interaction homme-machine.
 
 <p align="center">
-    <img loading="lazy" decoding="async" src="/chroma/gifs/chromapi.gif" alt="Chromapi Dance" />
+    <video controls playsinline preload="metadata" poster="/chroma/gifs/chromapi.gif" aria-label="Film de présentation de Chromapi" style="width:100%;max-width:800px;height:auto;" src="https://huggingface.co/datasets/Mowibox/chromapi-presentation-video/resolve/main/chromapi-film-16x9-lite.mp4"></video>
 </p>
 
 Tout ce qui est présenté ici est voulu **open source** : l’idée est de partager ce que j’apprends et construis au fil du développement de Chromapi, afin que chacun puisse s’en inspirer, expérimenter avec, ou aller plus loin. La seule limite est votre imagination (et peut-être le hardware) !

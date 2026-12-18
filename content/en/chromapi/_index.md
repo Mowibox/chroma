@@ -25,7 +25,7 @@ seo:
 **Chromapi** is a 4-legged robot I'm designing, building, and documenting from scratch, going from the electronic design to the software development, through 3D modeling and artificial intelligence. I think of it as a research platform to explore core robotics concepts, like locomotion, reinforcement learning, and human-robot interaction.
 
 <p align="center">
-    <img loading="lazy" decoding="async" src="/chroma/gifs/chromapi.gif" alt="Chromapi Dance" />
+    <video controls playsinline preload="metadata" poster="/chroma/gifs/chromapi.gif" aria-label="Chromapi presentation film" style="width:100%;max-width:800px;height:auto;" src="https://huggingface.co/datasets/Mowibox/chromapi-presentation-video/resolve/main/chromapi-film-16x9-lite.mp4"></video>
 </p>
 
 Everything shown here is meant to be **open source**: the idea is to share what I learn and build as Chromapi's development progresses, so anyone can draw inspiration from it, experiment with it, or take it further. The only limit is your imagination (and maybe the hardware)!
